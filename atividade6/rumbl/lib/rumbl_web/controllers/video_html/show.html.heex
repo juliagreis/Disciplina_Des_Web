@@ -1,0 +1,13 @@
+<Layouts.app flash={@flash}>
+  <h1 class="text-2xl font-bold mb-4">Vídeo <%= @video.id %></h1>
+
+  <ul class="space-y-2 mb-6">
+    <li><strong>ID:</strong> <%= @video.id %></li>
+    <li><strong>Título:</strong> <%= @video.title %></li>
+    <li><strong>URL:</strong> <%= @video.url %></li>
+  </ul>
+
+  <.link navigate={~p"/videos"} class="text-blue-600 underline">
+    &larr; Voltar para Todos os Vídeos
+  </.link>
+</Layouts.app>
