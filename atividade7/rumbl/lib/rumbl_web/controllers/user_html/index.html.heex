@@ -1,0 +1,51 @@
+<Layouts.app flash={@flash}>
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+        Rumbl · Contas
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight">Usuários</h1>
+      <p class="mt-2 text-base-content/65">Gerencie os perfis cadastrados na plataforma.</p>
+    </div>
+    <.link navigate={~p"/users/new"} class="btn btn-primary">Novo usuário</.link>
+  </div>
+
+  <div
+    :if={@users == []}
+    class="rounded-2xl border border-base-300 bg-base-200/50 p-8 text-center"
+  >
+    <h2 class="text-xl font-semibold">Nenhum usuário cadastrado</h2>
+    <p class="mt-2 text-base-content/65">Crie o primeiro perfil para começar.</p>
+    <.link navigate={~p"/users/new"} class="btn btn-primary mt-5">Cadastrar usuário</.link>
+  </div>
+
+  <div
+    :if={@users != []}
+    class="overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm"
+  >
+    <div class="grid grid-cols-[1fr_auto] gap-4 border-b border-base-300 bg-base-200/60 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-base-content/60 sm:grid-cols-[1fr_10rem_auto]">
+      <span>Perfil</span><span class="hidden sm:block">Username</span><span class="text-right">Ações</span>
+    </div>
+    <div
+      :for={user <- @users}
+      id={"user-#{user.id}"}
+      class="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-base-300 px-5 py-4 last:border-0"
+    >
+      <div class="min-w-0">
+        <.link navigate={~p"/users/#{user}"} class="truncate font-semibold hover:text-primary">{user.name}</.link>
+        <p class="mt-0.5 truncate text-sm text-base-content/60 sm:hidden">@{user.username}</p>
+      </div>
+      <span class="hidden text-sm text-base-content/65 sm:block">@{user.username}</span>
+      <div class="flex items-center justify-end gap-1">
+        <.link navigate={~p"/users/#{user}"} class="btn btn-ghost btn-sm">Ver</.link>
+        <.link navigate={~p"/users/#{user}/edit"} class="btn btn-ghost btn-sm">Editar</.link>
+        <.link
+          href={~p"/users/#{user}"}
+          method="delete"
+          data-confirm="Tem certeza que deseja excluir este usuário?"
+          class="btn btn-ghost btn-sm text-error"
+        >Excluir</.link>
+      </div>
+    </div>
+  </div>
+</Layouts.app>
